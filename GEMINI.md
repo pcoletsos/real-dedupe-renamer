@@ -40,3 +40,9 @@ Quick prompt shorthand is defined in `CONTRIBUTING.md`:
 - `finish it for #<id>`
 
 Shared agent execution protocol: see the `Agent execution protocol` section in `AGENTS.md`.
+
+## Mandatory CI and Contribution Rules
+
+On a CI failure, read the failed step logs with `gh run view <run_id> --log-failed`
+and diagnose before changing anything. Before opening or updating a PR, run the
+contribution guardrail check. See the matching section in `AGENTS.md`.
