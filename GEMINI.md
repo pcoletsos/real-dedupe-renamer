@@ -20,8 +20,8 @@ Do not implement non-trivial work directly on `main`.
 
 ## Agent rules
 
-- Reuse or create a GitHub issue before non-trivial implementation.
-- Every non-trivial issue needs a milestone. Use `Backlog` when no thematic milestone fits.
+- Follow the issue rule in `AGENTS.md`: no work and no PR without an open GitHub issue.
+- Every issue needs a milestone. Use `Backlog` when no thematic milestone fits.
 - Create a correctly named branch before editing:
   `actor/type/scope/task-id`
 - Keep PR titles in Conventional Commit format so the final squash commit is compliant.

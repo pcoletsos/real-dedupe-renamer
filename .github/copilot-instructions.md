@@ -5,7 +5,8 @@ Read `CONTRIBUTING.md` first. It is the canonical workflow contract for this rep
 ## Short version
 
 - GitHub is the live source of truth for issues, milestones, CI, and releases.
-- Non-trivial work is issue-first and milestone-backed.
+- Follow the issue rule in `AGENTS.md`: no work and no PR without an open GitHub issue.
+- Every issue has a milestone.
 - Create a branch from `main` using `actor/type/scope/task-id` before editing.
 - Keep PR titles in Conventional Commit format.
 - Squash merge is the default path.

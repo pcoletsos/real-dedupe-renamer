@@ -4,7 +4,7 @@
 
 ## Issue
 
-<!-- Link the GitHub issue. Example: Closes #2 -->
+<!-- "Closes #N", or "Part of #N" when work remains open. A small docs fix may say "No issue: <reason>" instead. -->
 
 ## Scope
 
@@ -35,7 +35,3 @@
 
 - [ ] No docs update needed
 - [ ] Docs updated
-
-## Docs-only exception
-
-- [ ] This PR is docs-only and does not require a linked issue

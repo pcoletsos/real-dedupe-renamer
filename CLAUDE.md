@@ -20,8 +20,8 @@ Do not answer workflow, milestone, or release questions from markdown snapshots 
 
 ## Workflow reminders
 
-- Reuse or create a GitHub issue before non-trivial implementation.
-- Every non-trivial issue needs a milestone. Use `Backlog` when nothing else fits.
+- Follow the issue rule in `AGENTS.md`: no work and no PR without an open GitHub issue.
+- Every issue needs a milestone. Use `Backlog` when nothing else fits.
 - Create a correctly named branch before editing.
 - Keep PR titles in Conventional Commit format.
 - Squash is the normal merge path.

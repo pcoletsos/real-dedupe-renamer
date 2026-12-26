@@ -20,13 +20,10 @@ BRANCH_RE = re.compile(
 TITLE_RE = re.compile(
     r"^(?:feat|fix|refactor|chore|docs|test|perf)\((?:tauri|rust|python-legacy|release|docs|shared)\): .+\S$"
 )
-ISSUE_RE = re.compile(r"(?:closes|fixes|resolves|related to|related)\s+#\d+|#\d+", re.IGNORECASE)
 VALIDATION_RE = re.compile(r"(?im)^(?:#{1,3}\s*)?validation\b|^validation\s*:", re.MULTILINE)
 LEGACY_RE = re.compile(r"(?im)^(?:#{1,3}\s*)?legacy python compatibility\b|^legacy python compatibility\s*:", re.MULTILINE)
 RELEASE_RE = re.compile(r"(?im)^(?:#{1,3}\s*)?release compatibility\b|^release compatibility\s*:", re.MULTILINE)
 
-DOCS_ONLY_PREFIXES = ("docs/",)
-DOCS_ONLY_SUFFIXES = (".md", ".txt")
 LEGACY_PATH_HINTS = (
     "core.py",
     "delete_real_duplicates.py",
@@ -59,31 +56,6 @@ def read_changed_files(path: str | None) -> list[str]:
         if item:
             items.append(item)
     return items
-
-
-def is_docs_only(changed_files: list[str]) -> bool:
-    if not changed_files:
-        return False
-
-    for file_path in changed_files:
-        normalized = file_path.replace("\\", "/")
-        if normalized.startswith(".github/"):
-            return False
-        if normalized.startswith("scripts/"):
-            return False
-        if normalized.startswith("src/") or normalized.startswith("src-tauri/"):
-            return False
-        if normalized.startswith("tests/"):
-            return False
-        if normalized.endswith(".yml") or normalized.endswith(".yaml") or normalized.endswith(".json"):
-            return False
-        if not (
-            normalized.startswith(DOCS_ONLY_PREFIXES)
-            or normalized.endswith(DOCS_ONLY_SUFFIXES)
-        ):
-            return False
-
-    return True
 
 
 def touches_any(changed_files: list[str], hints: tuple[str, ...]) -> bool:
@@ -125,18 +97,6 @@ def main() -> int:
         errors.append(
             "PR title must use Conventional Commit format with an allowed repo scope, "
             "for example chore(shared): adopt repo contribution operating system."
-        )
-
-    docs_only = is_docs_only(changed_files)
-    issue_linked = bool(ISSUE_RE.search(body))
-    docs_only_exception = bool(re.search(r"(?im)^\s*-\s*\[[xX]\]\s*this pr is docs-only", body))
-
-    if not docs_only and not issue_linked:
-        errors.append("Non-docs-only PRs must include a linked GitHub issue in the body.")
-
-    if docs_only and not issue_linked and not docs_only_exception:
-        errors.append(
-            "Docs-only PRs without a linked issue must explicitly declare the docs-only exception in the template."
         )
 
     if not VALIDATION_RE.search(body):

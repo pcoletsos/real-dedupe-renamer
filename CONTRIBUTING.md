@@ -12,23 +12,18 @@ process.
 - `docs/DECISIONS.md` is the architectural record.
 - `README.md` is the quick orientation layer, not the policy layer.
 
-## Non-trivial changes are issue-first
+## Every change is issue-first
 
-Treat the following as non-trivial and route them through a GitHub issue before implementation:
-
-- Tauri, Rust, or frontend behavior changes
-- legacy Python compatibility changes
-- release automation, packaging, or versioning changes
-- workflow, repo-admin, or GitHub settings changes
-- docs changes that affect contributor flow or release expectations
-- refactors, test/tooling work, or delivery changes that affect the repo surface
+The issue rule in [AGENTS.md](AGENTS.md#issue-rule-no-work-without-an-issue) is
+the full rule. It is shared by all repositories, and the `issue-rule` check
+enforces it on every PR. This section adds the milestone and the steps around it.
 
 ### Required workflow
 
 1. Search GitHub issues and milestones first.
 2. Reuse an existing issue if it already covers the work.
 3. If no matching issue exists, create one before implementation starts.
-4. Every non-trivial issue must have a milestone:
+4. Every issue must have a milestone:
    - Use an existing thematic milestone when it clearly fits.
    - Use `Backlog` when no thematic milestone fits.
    - Create a new thematic milestone only for a genuine new workstream.
@@ -101,30 +96,23 @@ Allowed `type` and `scope` values match the branch naming tables above.
 
 Every normal PR must include:
 
-- a linked issue
+- a linked issue: `Closes #N`, or `Part of #N` when work remains open
 - a short summary of what changed and why
 - the affected scope
 - the validation that was run
 - a legacy Python compatibility note when that surface is touched
 - release compatibility notes when packaging or versioning is touched
 
-### Trivial docs-only exception
+### Small docs fixes without an issue
 
-Issue-less PRs are allowed only when every changed file is limited to:
+A PR may go without an issue only when it changes nothing but `.md` files, at
+most 20 lines in total, and its body says `No issue: <reason>`. Agent files,
+this guide and everything under `.github/` always need an issue.
 
-- `docs/**`
-- `*.md`
-- `*.txt`
-
-This exception is invalid if the PR touches any of the following:
-
-- workflows
-- configs
-- scripts
-- code-bearing paths
-- release metadata
-
-Use the PR template checkboxes to declare this exception explicitly.
+The `issue-rule` check enforces this, using `.github/issue-rule.json`. Its
+workflow, its action and the rule's block in `AGENTS.md` are a pinned copy from
+`github-agent-execution-protocol`. Change them there and install them again; the
+check fails on a copy edited here.
 
 ## Merge and release policy
 
